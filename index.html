@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All-in Labs · strony internetowe, agenci AI, automatyzacje</title>
+<meta name="description" content="Strony internetowe, agenci AI i automatyzacje dla firm. Od pomysłu do wdrożenia.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230B0B0B'/%3E%3Ccircle cx='50' cy='50' r='40' fill='%23FF2D2D'/%3E%3Cg fill='%23F2F2F2'%3E%3Crect x='45.2' y='10' width='9.6' height='10.8'/%3E%3Crect x='45.2' y='10' width='9.6' height='10.8' transform='rotate(45 50 50)'/%3E%3Crect x='45.2' y='10' width='9.6' height='10.8' transform='rotate(90 50 50)'/%3E%3Crect x='45.2' y='10' width='9.6' height='10.8' transform='rotate(135 50 50)'/%3E%3Crect x='45.2' y='10' width='9.6' height='10.8' transform='rotate(180 50 50)'/%3E%3Crect x='45.2' y='10' width='9.6' height='10.8' transform='rotate(225 50 50)'/%3E%3Crect x='45.2' y='10' width='9.6' height='10.8' transform='rotate(270 50 50)'/%3E%3Crect x='45.2' y='10' width='9.6' height='10.8' transform='rotate(315 50 50)'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='26.4' fill='%230B0B0B'/%3E%3Ctext x='46' y='59' text-anchor='middle' font-family='Consolas,monospace' font-weight='700' font-size='23' fill='%23F2F2F2'%3EAI%3C/text%3E%3Crect x='61.9' y='43.8' width='6.2' height='14.9' fill='%23FF2D2D'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bk:#0B0B0B; --bk2:#111; --wh:#F2F2F2; --red:#FF2D2D; --g:#6b6b6b; --g2:#CFCFCF; --line:#222; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bk); color:var(--wh); font-family:"Segoe UI",system-ui,sans-serif; line-height:1.55; overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+  .mono { font-family:"JetBrains Mono",Consolas,monospace; }
+  .arch { font-family:"Archivo Black","Segoe UI Black",sans-serif; font-weight:400; }
+  .r { color:var(--red); }
+  .wrap { width:min(1180px, 90vw); margin:0 auto; }
+  .cur { display:inline-block; width:.52em; height:.85em; background:var(--red); vertical-align:-.08em; margin-left:.06em; animation:bl 1.1s steps(1) infinite; }
+  @keyframes bl { 50% { opacity:0; } }
+
+  /* delikatne linie jak w starym monitorze */
+  body::before { content:""; position:fixed; inset:0; pointer-events:none; z-index:100;
+    background:repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px); }
+
+  /* ===== logo ===== */
+  .logo { display:inline-flex; align-items:center; gap:12px; font-family:"JetBrains Mono",Consolas,monospace; font-weight:700; font-size:22px; letter-spacing:-.5px; white-space:nowrap; }
+  .logo svg { width:42px; height:42px; flex:none; }
+
+  /* ===== nawigacja ===== */
+  header { position:sticky; top:0; z-index:50; background:rgba(11,11,11,.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; height:72px; gap:24px; }
+  nav { display:flex; gap:28px; font-size:14px; color:var(--g2); }
+  nav a { font-family:"JetBrains Mono",Consolas,monospace; }
+  nav a:hover { color:var(--red); }
+  nav a::before { content:"/"; color:var(--red); margin-right:4px; }
+
+  .btn { display:inline-flex; align-items:center; gap:10px; font-family:"JetBrains Mono",Consolas,monospace; font-weight:700; font-size:15px; padding:14px 22px; border:2px solid var(--red); background:var(--red); color:#0B0B0B; transition:.2s; cursor:pointer; }
+  .btn:hover { background:transparent; color:var(--red); }
+  .btn.ghost { background:transparent; color:var(--wh); border-color:#3a3a3a; }
+  .btn.ghost:hover { border-color:var(--wh); }
+  .btn.sm { padding:9px 14px; font-size:13px; }
+
+  /* ===== hero ===== */
+  .hero { padding:90px 0 80px; position:relative; }
+  .hero .wrap { display:grid; grid-template-columns:1.1fr .9fr; gap:60px; align-items:center; }
+  .kicker { font-family:"JetBrains Mono",Consolas,monospace; font-size:15px; color:var(--red); margin-bottom:26px; }
+  .kicker span { color:var(--g); }
+  .nw { white-space:nowrap; }
+  h1 { font-family:"Archivo Black",sans-serif; font-weight:400; font-size:clamp(40px, 5.4vw, 74px); line-height:1.02; letter-spacing:-2px; }
+  .lead { font-size:19px; color:var(--g2); margin:28px 0 36px; max-width:560px; }
+  .cta-row { display:flex; flex-wrap:wrap; gap:14px; }
+  .note { margin-top:22px; font-size:13px; color:var(--g); font-family:"JetBrains Mono",Consolas,monospace; }
+
+  .term { background:#0e0e0e; border:1px solid #2a2a2a; border-radius:12px; box-shadow:0 30px 80px rgba(255,45,45,.08); position:relative; z-index:2; }
+  .term .tb { display:flex; align-items:center; gap:8px; padding:12px 16px; border-bottom:1px solid #222; font-family:"JetBrains Mono",Consolas,monospace; font-size:12px; color:var(--g); }
+  .term .tb i { width:11px; height:11px; border-radius:50%; background:#2a2a2a; }
+  .term .tb i:first-child { background:var(--red); }
+  .term .tb span { margin-left:10px; }
+  .term pre { font-family:"JetBrains Mono",Consolas,monospace; font-size:14.5px; line-height:1.9; padding:22px 22px 26px; min-height:250px; white-space:pre-wrap; color:var(--g2); }
+  .term .ok { color:var(--red); }
+  .term .dim { color:var(--g); }
+  .hero-vis { position:relative; }
+  .hero-vis .bigchip { position:absolute; width:300px; height:300px; right:-90px; top:-110px; opacity:.13; z-index:1; animation:spin 40s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  /* ===== pasek przewijany ===== */
+  .marquee { border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow:hidden; background:var(--bk2); }
+  .marquee div { display:flex; gap:48px; width:max-content; padding:16px 0; animation:mq 30s linear infinite; font-family:"Archivo Black",sans-serif; font-size:22px; color:#2e2e2e; text-transform:uppercase; }
+  .marquee b { color:var(--red); font-weight:400; }
+  @keyframes mq { to { transform:translateX(-50%); } }
+
+  /* ===== sekcje ===== */
+  section { padding:110px 0; }
+  .sec-h { margin-bottom:56px; }
+  .sec-h .tag { font-family:"JetBrains Mono",Consolas,monospace; font-size:14px; color:var(--red); margin-bottom:14px; }
+  .sec-h h2 { font-family:"Archivo Black",sans-serif; font-weight:400; font-size:clamp(34px, 4.4vw, 58px); line-height:1.05; letter-spacing:-1px; }
+  .sec-h p { color:var(--g2); font-size:18px; max-width:640px; margin-top:18px; }
+
+  /* usługi */
+  .grid4 { display:grid; grid-template-columns:repeat(2, 1fr); gap:20px; }
+  .card { background:var(--bk2); border:1px solid var(--line); border-left:4px solid #2a2a2a; padding:34px 32px; transition:.25s; }
+  .card:hover { border-left-color:var(--red); transform:translateY(-3px); }
+  .card .num { font-family:"JetBrains Mono",Consolas,monospace; color:var(--red); font-size:14px; }
+  .card h3 { font-family:"Archivo Black",sans-serif; font-weight:400; font-size:28px; margin:10px 0 12px; letter-spacing:-.5px; }
+  .card p { color:var(--g2); font-size:16px; }
+  .card ul { list-style:none; margin-top:18px; font-family:"JetBrains Mono",Consolas,monospace; font-size:13.5px; color:#aaa; }
+  .card li { padding:4px 0; }
+  .card li::before { content:"> "; color:var(--red); }
+
+  /* problemy */
+  .pains { background:var(--wh); color:var(--bk); }
+  .pains .sec-h p { color:#444; }
+  .pain-list { display:grid; grid-template-columns:repeat(2, 1fr); gap:0; border-top:2px solid var(--bk); }
+  .pain-list div { padding:28px 28px 28px 0; border-bottom:1px solid #cfcfcf; font-size:20px; font-weight:600; display:flex; gap:16px; }
+  .pain-list div::before { content:"✕"; color:var(--red); font-family:"JetBrains Mono",monospace; font-weight:700; }
+  .pains .punch { margin-top:44px; font-family:"Archivo Black",sans-serif; font-size:clamp(24px, 3vw, 36px); line-height:1.15; }
+
+  /* proces */
+  .steps { display:grid; grid-template-columns:repeat(4, 1fr); gap:20px; counter-reset:s; }
+  .step { border-top:2px solid #2a2a2a; padding-top:22px; position:relative; }
+  .step::before { content:""; position:absolute; top:-2px; left:0; width:40px; height:2px; background:var(--red); }
+  .step .num { font-family:"Archivo Black",sans-serif; font-size:54px; color:#2a2a2a; line-height:1; }
+  .step h3 { font-size:21px; margin:14px 0 8px; }
+  .step p { color:var(--g2); font-size:15.5px; }
+
+  /* o mnie */
+  .about .wrap { display:grid; grid-template-columns:.8fr 1.2fr; gap:70px; align-items:center; }
+  .photo { aspect-ratio:4/5; background:var(--bk2); border:1px dashed #333; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; color:var(--g); font-family:"JetBrains Mono",monospace; font-size:13px; position:relative; }
+  .photo svg { width:120px; opacity:.9; }
+  .photo::after { content:""; position:absolute; left:-1px; top:-1px; bottom:-1px; width:6px; background:var(--red); }
+  .about p { color:var(--g2); font-size:18px; margin-bottom:18px; }
+  .about p b { color:var(--wh); }
+  .rules { margin-top:30px; font-family:"JetBrains Mono",Consolas,monospace; font-size:15px; }
+  .rules div { padding:12px 0; border-bottom:1px solid var(--line); }
+  .rules span { color:var(--red); margin-right:10px; }
+  .sign { margin-top:28px; display:flex; align-items:center; gap:14px; }
+  .sign b { font-family:"Archivo Black",sans-serif; font-weight:400; font-size:22px; color:var(--wh); }
+  .sign small { display:block; color:var(--g); font-family:"JetBrains Mono",monospace; font-size:12px; }
+
+  /* FAQ */
+  .faq details { border-bottom:1px solid var(--line); }
+  .faq summary { list-style:none; cursor:pointer; padding:24px 0; font-size:20px; font-weight:600; display:flex; justify-content:space-between; gap:20px; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::after { content:"+"; font-family:"JetBrains Mono",monospace; color:var(--red); font-size:26px; line-height:1; transition:.2s; }
+  .faq details[open] summary::after { transform:rotate(45deg); }
+  .faq details p { color:var(--g2); padding:0 0 24px; max-width:760px; font-size:16.5px; }
+
+  /* kontakt */
+  .contact { text-align:center; border-top:1px solid var(--line); background:radial-gradient(ellipse at 50% 0%, rgba(255,45,45,.12), transparent 60%); }
+  .contact h2 { font-family:"Archivo Black",sans-serif; font-weight:400; font-size:clamp(44px, 7vw, 96px); line-height:1; letter-spacing:-2px; }
+  .contact p { color:var(--g2); font-size:19px; margin:24px auto 38px; max-width:560px; }
+  .contact .cta-row { justify-content:center; }
+  .todo { display:inline-block; margin-top:26px; font-family:"JetBrains Mono",monospace; font-size:12px; color:#9a7; border:1px dashed #4a5a44; padding:6px 10px; }
+
+  footer { border-top:1px solid var(--line); padding:34px 0; font-size:13px; color:var(--g); }
+  footer .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  footer .logo { font-size:17px; color:var(--wh); }
+  footer .logo svg { width:32px; height:32px; }
+
+  /* pojawianie się przy przewijaniu */
+  .rv { opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .rv.in { opacity:1; transform:none; }
+
+  @media (max-width:900px) {
+    nav { display:none; }
+    .hero { padding:56px 0 60px; }
+    .hero .wrap, .about .wrap { grid-template-columns:1fr; gap:44px; }
+    .hero-vis .bigchip { width:200px; height:200px; right:-50px; top:-70px; }
+    .grid4, .pain-list { grid-template-columns:1fr; }
+    .steps { grid-template-columns:1fr 1fr; }
+    section { padding:80px 0; }
+    .photo { max-width:340px; }
+  }
+  @media (max-width:520px) {
+    .steps { grid-template-columns:1fr; }
+    .logo { font-size:18px; } .logo svg { width:36px; height:36px; }
+    header .btn.sm { display:none; }
+    .term pre { font-size:11px; padding:18px 14px 20px; }
+    .contact h2 { font-size:40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Żeton AI: rysujemy raz, używamy w wielu miejscach -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="chip" viewBox="9 9 82 82">
+    <circle cx="50" cy="50" r="40" fill="#FF2D2D"/>
+    <g fill="#F2F2F2">
+      <rect x="45.2" y="10" width="9.6" height="10.8"/>
+      <rect x="45.2" y="10" width="9.6" height="10.8" transform="rotate(45 50 50)"/>
+      <rect x="45.2" y="10" width="9.6" height="10.8" transform="rotate(90 50 50)"/>
+      <rect x="45.2" y="10" width="9.6" height="10.8" transform="rotate(135 50 50)"/>
+      <rect x="45.2" y="10" width="9.6" height="10.8" transform="rotate(180 50 50)"/>
+      <rect x="45.2" y="10" width="9.6" height="10.8" transform="rotate(225 50 50)"/>
+      <rect x="45.2" y="10" width="9.6" height="10.8" transform="rotate(270 50 50)"/>
+      <rect x="45.2" y="10" width="9.6" height="10.8" transform="rotate(315 50 50)"/>
+    </g>
+    <circle cx="50" cy="50" r="26.4" fill="#0B0B0B"/>
+    <circle cx="50" cy="50" r="23.2" fill="none" stroke="#F2F2F2" stroke-width="1.4" stroke-dasharray="3 3" opacity=".55"/>
+    <circle cx="50" cy="50" r="39.1" fill="none" stroke="#FF2D2D" stroke-width="1.8"/>
+    <text x="47" y="58.6" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-weight="700" font-size="22.8" letter-spacing="-1" fill="#F2F2F2">AI</text>
+    <rect x="61.9" y="43.8" width="6.2" height="14.9" fill="#FF2D2D"/>
+  </symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="All-in Labs, strona główna"><svg><use href="#chip"/></svg><span>all-in <span class="r">labs</span><span class="cur"></span></span></a>
+    <nav>
+      <a href="#uslugi">usługi</a>
+      <a href="#proces">jak pracuję</a>
+      <a href="#o-mnie">o mnie</a>
+      <a href="#faq">pytania</a>
+    </nav>
+    <a href="#kontakt" class="btn sm">Bezpłatna rozmowa</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="kicker">&gt; strony <span>·</span> agenci AI <span>·</span> automatyzacje <span>·</span> wdrożenia</div>
+        <h1>Wchodzę <span class="r nw">all-in</span><br>w Twój biznes.</h1>
+        <p class="lead">Buduję strony internetowe i agentów AI, a potem wdrażam ich w Twojej firmie. Mniej ręcznej roboty, szybsze odpowiedzi dla klientów i więcej czasu dla Ciebie.</p>
+        <div class="cta-row">
+          <a href="#kontakt" class="btn">Umów bezpłatną rozmowę →</a>
+          <a href="#uslugi" class="btn ghost">Zobacz, co robię</a>
+        </div>
+        <p class="note">// bez żargonu. wszystko tłumaczę po ludzku.</p>
+      </div>
+
+      <div class="hero-vis">
+        <svg class="bigchip" aria-hidden="true"><use href="#chip"/></svg>
+        <div class="term">
+          <div class="tb"><i></i><i></i><i></i><span>przykład: poranek z agentem AI</span></div>
+          <pre id="typed"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div>
+      <span>Strony internetowe</span><b>●</b><span>Agenci AI</span><b>●</b><span>Automatyzacje</span><b>●</b><span>Optymalizacja procesów</span><b>●</b><span>Wdrożenia w firmach</span><b>●</b>
+      <span>Strony internetowe</span><b>●</b><span>Agenci AI</span><b>●</b><span>Automatyzacje</span><b>●</b><span>Optymalizacja procesów</span><b>●</b><span>Wdrożenia w firmach</span><b>●</b>
+    </div>
+  </div>
+
+  <!-- USŁUGI -->
+  <section id="uslugi">
+    <div class="wrap">
+      <div class="sec-h rv">
+        <div class="tag">// 01 usługi</div>
+        <h2>Co mogę zrobić<br>dla Twojej <span class="r">firmy</span>.</h2>
+        <p>Cztery rzeczy, które robię najlepiej. Możesz zacząć od jednej albo przejść całą drogę: od strony po w pełni zautomatyzowaną obsługę klienta.</p>
+      </div>
+      <div class="grid4">
+        <article class="card rv">
+          <div class="num">01_</div>
+          <h3>Strony internetowe</h3>
+          <p>Nowoczesna wizytówka albo strona sprzedażowa. Szybka, czytelna na telefonie i zrobiona tak, żeby klient od razu wiedział, co ma kliknąć.</p>
+          <ul><li>projekt i wykonanie</li><li>wersja na telefon</li><li>podstawy widoczności w Google</li></ul>
+        </article>
+        <article class="card rv">
+          <div class="num">02_</div>
+          <h3>Agenci AI</h3>
+          <p>Asystent, który pracuje całą dobę: odpowiada na pytania klientów, przyjmuje zapytania i pomaga umawiać wizyty. Zna Twoją ofertę i mówi Twoim językiem.</p>
+          <ul><li>czat na stronie lub obsługa e-maili</li><li>zapytania i rezerwacje</li><li>uczony na Twoich materiałach</li></ul>
+        </article>
+        <article class="card rv">
+          <div class="num">03_</div>
+          <h3>Optymalizacja procesów</h3>
+          <p>Sprawdzam, gdzie w firmie ucieka czas: przepisywanie danych, powtarzalne maile, ręczne zestawienia. Dostajesz konkretną listę, co da się zautomatyzować.</p>
+          <ul><li>analiza codziennej pracy</li><li>mapa zadań do automatyzacji</li><li>plan: najpierw to, co da najwięcej</li></ul>
+        </article>
+        <article class="card rv">
+          <div class="num">04_</div>
+          <h3>Wdrożenie i opieka</h3>
+          <p>Nie zostawiam Cię z narzędziem i instrukcją. Uruchamiam rozwiązanie w Twojej firmie, uczę zespół i poprawiam, aż wszystko działa jak trzeba.</p>
+          <ul><li>konfiguracja u Ciebie</li><li>szkolenie zespołu</li><li>wsparcie po wdrożeniu</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEMY -->
+  <section class="pains">
+    <div class="wrap">
+      <div class="sec-h rv">
+        <div class="tag">// 02 brzmi znajomo?</div>
+        <h2>Gdzie Twoja firma<br>traci <span class="r">czas</span>.</h2>
+      </div>
+      <div class="pain-list rv">
+        <div>Odpisujesz w kółko na te same pytania klientów.</div>
+        <div>Przepisujesz dane z jednego miejsca do drugiego.</div>
+        <div>Klienci piszą wieczorem, a odpowiedź dostają następnego dnia.</div>
+        <div>Twoja strona nie pokazuje, czym naprawdę się zajmujesz.</div>
+      </div>
+      <p class="punch rv">Każdy z tych punktów da się <span class="r">usprawnić</span>.</p>
+    </div>
+  </section>
+
+  <!-- PROCES -->
+  <section id="proces">
+    <div class="wrap">
+      <div class="sec-h rv">
+        <div class="tag">// 03 jak pracuję</div>
+        <h2>Cztery kroki.<br>Zero <span class="r">chaosu</span>.</h2>
+      </div>
+      <div class="steps">
+        <div class="step rv"><div class="num">01</div><h3>Rozmowa</h3><p>Bezpłatna, około 30 minut. Opowiadasz, jak pracuje Twoja firma i co Cię najbardziej męczy.</p></div>
+        <div class="step rv"><div class="num">02</div><h3>Plan</h3><p>Pokazuję, co warto zrobić najpierw, ile to potrwa i ile kosztuje. Bez zobowiązań.</p></div>
+        <div class="step rv"><div class="num">03</div><h3>Budowa</h3><p>Tworzę stronę, agenta albo automatyzację. Na bieżąco widzisz postępy.</p></div>
+        <div class="step rv"><div class="num">04</div><h3>Wdrożenie</h3><p>Uruchamiam wszystko w Twojej firmie, szkolę zespół i zostaję w kontakcie.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- O MNIE -->
+  <section id="o-mnie" class="about">
+    <div class="wrap">
+      <div class="photo rv">
+        <svg><use href="#chip"/></svg>
+        <span>[ tu Twoje zdjęcie ]</span>
+      </div>
+      <div class="rv">
+        <div class="sec-h" style="margin-bottom:28px">
+          <div class="tag">// 04 o mnie</div>
+          <h2>Dlaczego <span class="r">all-in</span>?</h2>
+        </div>
+        <p>Przez lata grałem w pokera. To on nauczył mnie najważniejszego: <b>dobre decyzje podejmuje się na podstawie danych, a nie przeczucia.</b> A kiedy już w coś wchodzę, to wchodzę all-in.</p>
+        <p>Dziś to samo podejście przenoszę do firm. Sprawdzam, jak pracujecie, szukam miejsc, w których ucieka czas, i buduję narzędzia, które go oddają. Swoją drogę w świecie AI pokazuję na Instagramie.</p>
+        <div class="rules">
+          <div><span>&gt;</span>dane zamiast przeczucia</div>
+          <div><span>&gt;</span>mówię po ludzku, bez żargonu</div>
+          <div><span>&gt;</span>biorę odpowiedzialność za wynik</div>
+        </div>
+        <div class="sign"><svg width="40" height="40"><use href="#chip"/></svg><div><b>Mariusz</b><small>twórca All-in Labs</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <div class="sec-h rv">
+        <div class="tag">// 05 pytania</div>
+        <h2>Zanim <span class="r">napiszesz</span>.</h2>
+      </div>
+      <div class="rv">
+        <details><summary>Czy muszę znać się na AI?</summary><p>Nie. Od tego jestem ja. Wszystko tłumaczę prostym językiem, a decyzje zawsze podejmujesz Ty.</p></details>
+        <details><summary>Ile to kosztuje?</summary><p>Każda firma jest inna, dlatego wycenę dostajesz po bezpłatnej rozmowie, w planie działania. Znasz koszt, zanim cokolwiek zaczniemy.</p></details>
+        <details><summary>Ile trwa realizacja?</summary><p>To zależy od zakresu. Konkretny termin podaję w planie, przed rozpoczęciem pracy.</p></details>
+        <details><summary>Co z bezpieczeństwem danych?</summary><p>Dobieram narzędzia tak, żeby dane Twoje i Twoich klientów były chronione. Zawsze mówię wprost, gdzie są przechowywane i kto ma do nich dostęp.</p></details>
+        <details><summary>Czy to tylko dla dużych firm?</summary><p>Wręcz przeciwnie. Najwięcej zyskują małe firmy, w których właściciel robi prawie wszystko sam.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="kontakt" class="contact">
+    <div class="wrap rv">
+      <div class="sec-h" style="margin-bottom:0"><div class="tag">// 06 kontakt</div></div>
+      <h2>Wchodzisz <span class="r nw">all-in?</span></h2>
+      <p>Napisz w dwóch zdaniach, czym zajmuje się Twoja firma. Odpiszę i umówimy bezpłatną rozmowę.</p>
+      <div class="cta-row">
+        <a href="mailto:kontakt@twojadomena.pl?subject=Bezp%C5%82atna%20rozmowa" class="btn">Napisz do mnie →</a>
+        <a href="#" class="btn ghost">Instagram</a>
+      </div>
+      <div class="todo">[ do uzupełnienia: prawdziwy e-mail i link do Instagrama ]</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="#top" class="logo"><svg><use href="#chip"/></svg><span>all-in <span class="r">labs</span></span></a>
+    <span class="mono">&gt; © 2026 All-in Labs · Mariusz</span>
+  </div>
+</footer>
+
+<script>
+  /* Terminal w hero: linijki pisane po kolei, jak w konsoli */
+  const lines = [
+    ['$ ', 'agent-ai --start', ''],
+    ['', '', ''],
+    ['✓ ', 'odpowiedź na pytanie klienta', '07:58'],
+    ['✓ ', 'nowe zapytanie zapisane w CRM', '08:02'],
+    ['✓ ', 'wizyta wpisana do kalendarza', '08:05'],
+    ['✓ ', 'przypomnienie dla klienta', '08:06'],
+    ['', '', ''],
+    ['> ', 'a Ty w tym czasie pijesz kawę', ''],
+  ];
+  const el = document.getElementById('typed');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const row = (p, t, time) => `<span class="ok">${esc(p)}</span>${esc(t)}<span class="dim">${time ? ' '.repeat(Math.max(2, 31 - t.length)) + esc(time) : ''}</span>`;
+  if (reduce) {
+    el.innerHTML = lines.map(l => row(...l)).join('\n') + '<span class="cur"></span>';
+  } else {
+    let i = 0, c = 0, done = [];
+    (function tick() {
+      if (i >= lines.length) { el.innerHTML = done.join('\n') + '<span class="cur"></span>'; return; }
+      const [p, t, time] = lines[i];
+      if (c <= t.length) {
+        el.innerHTML = done.concat(row(p, t.slice(0, c), '')).join('\n') + '<span class="cur"></span>';
+        c++;
+        setTimeout(tick, t.length ? 32 : 0);
+      } else {
+        done.push(row(p, t, time)); i++; c = 0;
+        setTimeout(tick, 380);
+      }
+    })();
+  }
+
+  /* Sekcje pojawiają się łagodnie przy przewijaniu */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(n => io.observe(n));
+</script>
+</body>
+</html>
