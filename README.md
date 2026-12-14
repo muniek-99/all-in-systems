@@ -1,8 +1,23 @@
-# All-in Labs: strona-wizytówka
+# All-in Systems: strona-wizytówka
 
-Strona-wizytówka marki **All-in Labs**: strony internetowe, agenci AI, automatyzacje i wdrożenia w firmach.
+Strona marki **All-in Systems** (Mariusz Wiszowaty, Białystok): strony internetowe, wizytówki Google i automatyzacje dla małych i średnich firm.
 
-Jeden plik HTML, bez serwera. Otwierasz `index.html` w przeglądarce i działa.
+Bez serwera: otwierasz `index.html` w przeglądarce i działa.
+
+## Pliki
+
+- `index.html`: strona główna
+- `polityka-prywatnosci.html`: polityka prywatności
+
+## Do uzupełnienia
+
+- [ ] E-mail, telefon i WhatsApp: w `index.html`, w bloku `USTAWIENIA KONTAKTU` (na dole pliku)
+- [ ] Podłączenie formularza (np. Formspree albo Web3Forms): adres w tym samym bloku, pole `formularz`
+- [ ] E-mail i nazwa usługi formularza w `polityka-prywatnosci.html`
+- [ ] Zdjęcie w sekcji „O mnie”
+- [ ] Sekcja **Realizacje**: usunąć `hidden` przy `id="realizacje"` i wpisać prawdziwe projekty
+- [ ] Sekcja **Opinie**: usunąć `hidden` przy `id="opinie"` i wpisać prawdziwe opinie (za zgodą klientów)
+- [ ] Polityka prywatności: przegląd przez osobę znającą RODO
 
 ## Styl
 
