@@ -10,6 +10,7 @@ Bez serwera: otwierasz `index.html` w przeglądarce i działa.
 - `polityka-prywatnosci.html`: polityka prywatności
 - `strona-dla-*.html`: 9 podstron branżowych (salony beauty, gabinety, warsztaty, gastronomia, budowlanka, sklepy lokalne, trenerzy, akademie sportowe, biura usługowe). Na każdej kafelki z rodzajami działalności przewijają do szczegółów niżej na tej samej stronie
 - `branze.css`: wspólny styl podstron branżowych (strona główna ma własne style)
+- `podglad-strony.html`: ankieta do bezpłatnego podglądu strony (kolory, co pokazać). Adres usługi formularzy wpisuje się w ustawieniach na dole pliku, tak jak w `index.html`
 - `sitemap.xml`, `robots.txt`: mapa strony dla Google
 
 ## Do uzupełnienia

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bezpłatny podgląd strony internetowej | All-in Systems</title>
+<meta name="description" content="Odpowiedz na kilka pytań, a przygotuję bezpłatny podgląd strony dla Twojej firmy w kolorach, które lubisz. Jeśli Ci się spodoba, dopracujemy szczegóły.">
+<link rel="canonical" href="https://muniek-99.github.io/all-in-systems/podglad-strony.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Bezpłatny podgląd strony internetowej | All-in Systems">
+<meta property="og:description" content="Odpowiedz na kilka pytań, a przygotuję bezpłatny podgląd strony dla Twojej firmy w kolorach, które lubisz. Jeśli Ci się spodoba, dopracujemy szczegóły.">
+<meta property="og:url" content="https://muniek-99.github.io/all-in-systems/podglad-strony.html">
+<meta name="theme-color" content="#0B0B0B">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230B0B0B'/%3E%3Ccircle cx='50' cy='50' r='40' fill='%23FF2D2D'/%3E%3Cg fill='%23F2F2F2'%3E%3Crect x='45.2' y='10' width='9.6' height='10.8'/%3E%3Crect x='45.2' y='10' width='9.6' height='10.8' transform='rotate(45 50 50)'/%3E%3Crect x='45.2' y='10' width='9.6' height='10.8' transform='rotate(90 50 50)'/%3E%3Crect x='45.2' y='10' width='9.6' height='10.8' transform='rotate(135 50 50)'/%3E%3Crect x='45.2' y='10' width='9.6' height='10.8' transform='rotate(180 50 50)'/%3E%3Crect x='45.2' y='10' width='9.6' height='10.8' transform='rotate(225 50 50)'/%3E%3Crect x='45.2' y='10' width='9.6' height='10.8' transform='rotate(270 50 50)'/%3E%3Crect x='45.2' y='10' width='9.6' height='10.8' transform='rotate(315 50 50)'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='26.4' fill='%230B0B0B'/%3E%3Ccircle cx='50' cy='50' r='39.1' fill='none' stroke='%23FF2D2D' stroke-width='1.8'/%3E%3Ctext x='46' y='59' text-anchor='middle' font-family='Consolas,monospace' font-weight='700' font-size='23' fill='%23F2F2F2'%3EAI%3C/text%3E%3Crect x='61.9' y='43.8' width='6.2' height='14.9' fill='%23FF2D2D'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="branze.css">
+<style>
+  /* ===== ankieta: style tylko dla tej strony ===== */
+  .ankieta { max-width:880px; background:var(--bk2); border:1px solid var(--line); padding:36px 34px; display:grid; gap:30px; }
+  .ankieta fieldset { border:0; padding:0; margin:0; display:grid; gap:14px; min-width:0; }
+  .ankieta legend { padding:0; margin-bottom:14px; font-family:"JetBrains Mono",monospace; font-weight:700; font-size:15px; color:var(--wh); }
+  .ankieta legend .nr { color:var(--red); margin-right:8px; }
+  .ankieta legend small { display:block; margin-top:6px; font-weight:500; font-size:12.5px; color:var(--g); }
+  .ankieta .wpis { display:grid; gap:8px; font-family:"JetBrains Mono",monospace; font-size:13px; color:#bbb; }
+  .ankieta input[type=text], .ankieta input[type=url], .ankieta select { font:inherit; font-family:"Segoe UI",system-ui,sans-serif; font-size:16px; color:var(--wh);
+    background:#0c0c0c; border:1px solid #2e2e2e; padding:13px 14px; outline:none; width:100%; border-radius:0; transition:border-color .2s, box-shadow .2s; }
+  .ankieta input:focus-visible, .ankieta select:focus { border-color:var(--red); box-shadow:0 0 0 3px rgba(255,45,45,.15); }
+  .ankieta select { appearance:none; background-image:linear-gradient(45deg, transparent 50%, var(--red) 50%), linear-gradient(135deg, var(--red) 50%, transparent 50%);
+    background-position:calc(100% - 20px) 55%, calc(100% - 14px) 55%; background-size:6px 6px; background-repeat:no-repeat; padding-right:40px; }
+  .ankieta .row2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .wybor { display:flex; flex-wrap:wrap; gap:10px; }
+  .pole { display:flex; align-items:center; gap:10px; cursor:pointer; border:1px solid #2e2e2e; background:#0c0c0c; padding:11px 14px;
+    font-family:"Segoe UI",system-ui,sans-serif; font-size:15px; color:var(--g2); transition:border-color .2s, color .2s; }
+  .pole input { width:18px; height:18px; margin:0; accent-color:var(--red); flex:none; }
+  .pole:hover { border-color:#555; }
+  .pole:has(input:checked) { border-color:var(--red); color:var(--wh); background:rgba(255,45,45,.08); }
+  .kolory { display:grid; grid-template-columns:repeat(8, 1fr); gap:12px 8px; }
+  .kol { position:relative; display:grid; justify-items:center; gap:6px; cursor:pointer; }
+  .kol input { position:absolute; opacity:0; width:1px; height:1px; }
+  .kropka { width:42px; height:42px; border-radius:50%; background:var(--k); border:2px solid #3a3a3a; position:relative; transition:transform .15s, border-color .15s, box-shadow .15s; }
+  .kn { font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--g); text-align:center; }
+  .kol:hover .kropka { transform:scale(1.08); border-color:#777; }
+  .kol input:focus-visible + .kropka { box-shadow:0 0 0 3px rgba(255,45,45,.45); }
+  .kol input:checked + .kropka { border-color:var(--wh); box-shadow:0 0 0 3px var(--red); }
+  .kol input:checked + .kropka::after { content:"✓"; position:absolute; inset:0; display:grid; place-items:center; font:700 18px "JetBrains Mono",monospace;
+    color:#fff; text-shadow:0 0 3px #000, 0 0 6px #000; }
+  .kol input:checked ~ .kn { color:var(--wh); }
+  .kol.nie input:checked + .kropka::after { content:"✕"; }
+  .kol input:disabled + .kropka { opacity:.18; }
+  .kol input:disabled ~ .kn { opacity:.35; }
+  .kol:has(input:disabled) { cursor:not-allowed; }
+  .ukryte { display:none !important; }
+  .zgoda { display:flex; gap:12px; align-items:flex-start; font-family:"Segoe UI",sans-serif; font-size:13.5px; color:var(--g2); }
+  .zgoda input { width:18px; height:18px; flex:none; margin-top:2px; accent-color:var(--red); }
+  .zgoda a { color:var(--wh); text-decoration:underline; }
+  .ankieta .btn { justify-self:start; }
+  .form-msg { font-family:"JetBrains Mono",monospace; font-size:13.5px; min-height:1em; margin:0; }
+  .form-msg.ok { color:var(--wh); } .form-msg.err { color:var(--red); }
+  .ankieta-sekcja { padding:10px 0 90px; }
+  @media (max-width:760px) { .kolory { grid-template-columns:repeat(4, 1fr); } }
+  @media (max-width:560px) {
+    .ankieta { padding:24px 16px; gap:26px; }
+    .ankieta .row2 { grid-template-columns:1fr; }
+    .pole { width:100%; }
+    .ankieta .btn { width:100%; justify-self:stretch; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<!-- Żeton AI: rysowany raz, używany w wielu miejscach -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="chip" viewBox="9 9 82 82">
+    <circle cx="50" cy="50" r="40" fill="#FF2D2D"/>
+    <g fill="#F2F2F2">
+      <rect x="45.2" y="10" width="9.6" height="10.8"/>
+      <rect x="45.2" y="10" width="9.6" height="10.8" transform="rotate(45 50 50)"/>
+      <rect x="45.2" y="10" width="9.6" height="10.8" transform="rotate(90 50 50)"/>
+      <rect x="45.2" y="10" width="9.6" height="10.8" transform="rotate(135 50 50)"/>
+      <rect x="45.2" y="10" width="9.6" height="10.8" transform="rotate(180 50 50)"/>
+      <rect x="45.2" y="10" width="9.6" height="10.8" transform="rotate(225 50 50)"/>
+      <rect x="45.2" y="10" width="9.6" height="10.8" transform="rotate(270 50 50)"/>
+      <rect x="45.2" y="10" width="9.6" height="10.8" transform="rotate(315 50 50)"/>
+    </g>
+    <circle cx="50" cy="50" r="26.4" fill="#0B0B0B"/>
+    <circle cx="50" cy="50" r="23.2" fill="none" stroke="#F2F2F2" stroke-width="1.4" stroke-dasharray="3 3" opacity=".55"/>
+    <circle cx="50" cy="50" r="39.1" fill="none" stroke="#FF2D2D" stroke-width="1.8"/>
+    <text x="47" y="58.6" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-weight="700" font-size="22.8" letter-spacing="-1" fill="#F2F2F2">AI</text>
+    <rect x="61.9" y="43.8" width="6.2" height="14.9" fill="#FF2D2D"/>
+  </symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="All-in Systems, strona główna"><svg><use href="#chip"/></svg><span>all-in <span class="r">systems</span><span class="cur"></span></span></a>
+    <nav aria-label="Menu">
+      <a href="#ankieta">ankieta</a>
+      <a href="index.html#uslugi">ceny</a>
+      <a href="index.html#branze">branże</a>
+      <a href="index.html">strona główna</a>
+    </nav>
+    <a href="index.html#audyt" class="btn sm">Bezpłatny audyt</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap crumbs"><a href="index.html">all-in systems</a><span>/</span>bezpłatny podgląd</div>
+
+  <!-- ============ NAGŁÓWEK ============ -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="kicker rv">&gt; bezpłatny podgląd strony</div>
+        <h1 class="rv" style="--d:.08s">Najpierw zobaczysz. <span class="dim">Potem zdecydujesz.</span></h1>
+        <p class="lead rv" style="--d:.16s">Odpowiedz na kilka pytań. Na ich podstawie przygotuję podgląd strony dla Twojej firmy w kolorach, które lubisz. Jeśli Ci się spodoba, razem dopracujemy szczegóły. Jeśli nie, nic nie tracisz.</p>
+        <div class="cta-row rv" style="--d:.24s">
+          <a href="#ankieta" class="btn">Wypełniam ankietę →</a>
+        </div>
+      </div>
+      <aside class="brief rv" style="--d:.2s">
+        <p class="t">// w skrócie</p>
+        <dl>
+        <div><dt>czas</dt><dd>około 2 minut, prawie wszystko się klika</dd></div>
+        <div><dt>koszt</dt><dd>0 zł, podgląd do niczego nie zobowiązuje</dd></div>
+        <div><dt>co dalej</dt><dd>odezwę się, a potem pokażę Ci podgląd pod tymczasowym linkiem</dd></div>
+        <div><dt>logo i zdjęcia</dt><dd>prześlesz później mailem albo w wiadomości</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ ANKIETA ============ -->
+  <section class="ankieta-sekcja" id="ankieta">
+    <div class="wrap">
+      <form id="form" class="ankieta rv" novalidate>
+        <input type="hidden" name="subject" value="Ankieta: bezpłatny podgląd strony">
+
+        <fieldset>
+          <legend><span class="nr">01</span>Kontakt</legend>
+          <div class="row2">
+            <label class="wpis">Imię *<input type="text" name="imie" autocomplete="given-name" required></label>
+            <label class="wpis">E-mail lub telefon *<input type="text" name="kontakt" autocomplete="email" required></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="nr">02</span>Twoja firma</legend>
+          <div class="row2">
+            <label class="wpis">Nazwa firmy<input type="text" name="firma" autocomplete="organization"></label>
+            <label class="wpis">Branża
+              <select name="branza" id="branza">
+              <option value="">wybierz</option>
+              <option value="beauty">Salon beauty</option>
+              <option value="gabinet">Gabinet (fizjoterapia, dietetyka, psychologia…)</option>
+              <option value="warsztat">Warsztat samochodowy</option>
+              <option value="gastronomia">Gastronomia</option>
+              <option value="budowlanka">Budowlanka i remonty</option>
+              <option value="sklep">Sklep lokalny</option>
+              <option value="trener">Trener lub instruktor</option>
+              <option value="akademia">Akademia sportowa</option>
+              <option value="biuro">Biuro usługowe</option>
+              <option value="inna">Inna</option>
+              </select>
+            </label>
+          </div>
+          <label class="wpis ukryte" id="branza-inna">Jaka to branża?<input type="text" name="branza_inna"></label>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="nr">03</span>Czy masz już stronę internetową?</legend>
+          <div class="wybor">
+            <label class="pole"><input type="radio" name="ma_strone" value="nie" checked><span>nie</span></label>
+            <label class="pole"><input type="radio" name="ma_strone" value="tak"><span>tak</span></label>
+          </div>
+          <label class="wpis ukryte" id="adres-strony">Adres obecnej strony<input type="text" name="adres_strony" inputmode="url" placeholder="np. mojafirma.pl"></label>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="nr">04</span>Kolory, które lubisz<small>zaznacz dowolnie dużo albo żaden</small></legend>
+          <div class="kolory" id="lubie">
+            <label class="kol" title="czarny"><input type="checkbox" name="kolory_lubie" value="czarny"><span class="kropka" style="--k:#111111"></span><span class="kn">czarny</span></label>
+            <label class="kol" title="biały"><input type="checkbox" name="kolory_lubie" value="biały"><span class="kropka" style="--k:#F5F5F5"></span><span class="kn">biały</span></label>
+            <label class="kol" title="szary"><input type="checkbox" name="kolory_lubie" value="szary"><span class="kropka" style="--k:#8A8A8A"></span><span class="kn">szary</span></label>
+            <label class="kol" title="granatowy"><input type="checkbox" name="kolory_lubie" value="granatowy"><span class="kropka" style="--k:#1F3A6B"></span><span class="kn">granatowy</span></label>
+            <label class="kol" title="niebieski"><input type="checkbox" name="kolory_lubie" value="niebieski"><span class="kropka" style="--k:#2F80ED"></span><span class="kn">niebieski</span></label>
+            <label class="kol" title="turkusowy"><input type="checkbox" name="kolory_lubie" value="turkusowy"><span class="kropka" style="--k:#1AA39A"></span><span class="kn">turkusowy</span></label>
+            <label class="kol" title="zielony"><input type="checkbox" name="kolory_lubie" value="zielony"><span class="kropka" style="--k:#2E8B57"></span><span class="kn">zielony</span></label>
+            <label class="kol" title="oliwkowy"><input type="checkbox" name="kolory_lubie" value="oliwkowy"><span class="kropka" style="--k:#7A8450"></span><span class="kn">oliwkowy</span></label>
+            <label class="kol" title="żółty"><input type="checkbox" name="kolory_lubie" value="żółty"><span class="kropka" style="--k:#F2C94C"></span><span class="kn">żółty</span></label>
+            <label class="kol" title="pomarańczowy"><input type="checkbox" name="kolory_lubie" value="pomarańczowy"><span class="kropka" style="--k:#F08A24"></span><span class="kn">pomarańczowy</span></label>
+            <label class="kol" title="czerwony"><input type="checkbox" name="kolory_lubie" value="czerwony"><span class="kropka" style="--k:#D62828"></span><span class="kn">czerwony</span></label>
+            <label class="kol" title="bordowy"><input type="checkbox" name="kolory_lubie" value="bordowy"><span class="kropka" style="--k:#7A1F2B"></span><span class="kn">bordowy</span></label>
+            <label class="kol" title="różowy"><input type="checkbox" name="kolory_lubie" value="różowy"><span class="kropka" style="--k:#E88AA8"></span><span class="kn">różowy</span></label>
+            <label class="kol" title="fioletowy"><input type="checkbox" name="kolory_lubie" value="fioletowy"><span class="kropka" style="--k:#7B4BB7"></span><span class="kn">fioletowy</span></label>
+            <label class="kol" title="beżowy"><input type="checkbox" name="kolory_lubie" value="beżowy"><span class="kropka" style="--k:#D8C3A5"></span><span class="kn">beżowy</span></label>
+            <label class="kol" title="złoty"><input type="checkbox" name="kolory_lubie" value="złoty"><span class="kropka" style="--k:#C9A227"></span><span class="kn">złoty</span></label>
+          </div>
+          <label class="pole" style="justify-self:start"><input type="checkbox" name="kolory_z_logo" value="tak"><span>chcę kolory z mojego logo</span></label>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="nr">05</span>Kolory, których nie chcesz<small>tych na pewno nie użyję</small></legend>
+          <div class="kolory" id="nie-chce">
+            <label class="kol nie" title="czarny"><input type="checkbox" name="kolory_nie" value="czarny"><span class="kropka" style="--k:#111111"></span><span class="kn">czarny</span></label>
+            <label class="kol nie" title="biały"><input type="checkbox" name="kolory_nie" value="biały"><span class="kropka" style="--k:#F5F5F5"></span><span class="kn">biały</span></label>
+            <label class="kol nie" title="szary"><input type="checkbox" name="kolory_nie" value="szary"><span class="kropka" style="--k:#8A8A8A"></span><span class="kn">szary</span></label>
+            <label class="kol nie" title="granatowy"><input type="checkbox" name="kolory_nie" value="granatowy"><span class="kropka" style="--k:#1F3A6B"></span><span class="kn">granatowy</span></label>
+            <label class="kol nie" title="niebieski"><input type="checkbox" name="kolory_nie" value="niebieski"><span class="kropka" style="--k:#2F80ED"></span><span class="kn">niebieski</span></label>
+            <label class="kol nie" title="turkusowy"><input type="checkbox" name="kolory_nie" value="turkusowy"><span class="kropka" style="--k:#1AA39A"></span><span class="kn">turkusowy</span></label>
+            <label class="kol nie" title="zielony"><input type="checkbox" name="kolory_nie" value="zielony"><span class="kropka" style="--k:#2E8B57"></span><span class="kn">zielony</span></label>
+            <label class="kol nie" title="oliwkowy"><input type="checkbox" name="kolory_nie" value="oliwkowy"><span class="kropka" style="--k:#7A8450"></span><span class="kn">oliwkowy</span></label>
+            <label class="kol nie" title="żółty"><input type="checkbox" name="kolory_nie" value="żółty"><span class="kropka" style="--k:#F2C94C"></span><span class="kn">żółty</span></label>
+            <label class="kol nie" title="pomarańczowy"><input type="checkbox" name="kolory_nie" value="pomarańczowy"><span class="kropka" style="--k:#F08A24"></span><span class="kn">pomarańczowy</span></label>
+            <label class="kol nie" title="czerwony"><input type="checkbox" name="kolory_nie" value="czerwony"><span class="kropka" style="--k:#D62828"></span><span class="kn">czerwony</span></label>
+            <label class="kol nie" title="bordowy"><input type="checkbox" name="kolory_nie" value="bordowy"><span class="kropka" style="--k:#7A1F2B"></span><span class="kn">bordowy</span></label>
+            <label class="kol nie" title="różowy"><input type="checkbox" name="kolory_nie" value="różowy"><span class="kropka" style="--k:#E88AA8"></span><span class="kn">różowy</span></label>
+            <label class="kol nie" title="fioletowy"><input type="checkbox" name="kolory_nie" value="fioletowy"><span class="kropka" style="--k:#7B4BB7"></span><span class="kn">fioletowy</span></label>
+            <label class="kol nie" title="beżowy"><input type="checkbox" name="kolory_nie" value="beżowy"><span class="kropka" style="--k:#D8C3A5"></span><span class="kn">beżowy</span></label>
+            <label class="kol nie" title="złoty"><input type="checkbox" name="kolory_nie" value="złoty"><span class="kropka" style="--k:#C9A227"></span><span class="kn">złoty</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="nr">06</span>Co chcesz pokazać na stronie?</legend>
+          <div class="wybor">
+            <label class="pole"><input type="checkbox" name="pokazac" value="oferta i ceny"><span>oferta i ceny</span></label>
+            <label class="pole"><input type="checkbox" name="pokazac" value="zdjęcia prac lub galeria"><span>zdjęcia prac lub galeria</span></label>
+            <label class="pole"><input type="checkbox" name="pokazac" value="o mnie lub zespół"><span>o mnie lub zespół</span></label>
+            <label class="pole"><input type="checkbox" name="pokazac" value="opinie klientów"><span>opinie klientów</span></label>
+            <label class="pole"><input type="checkbox" name="pokazac" value="godziny i dojazd"><span>godziny i dojazd</span></label>
+            <label class="pole"><input type="checkbox" name="pokazac" value="umawianie wizyt lub rezerwacje"><span>umawianie wizyt lub rezerwacje</span></label>
+          </div>
+          <label class="wpis">Coś innego?<input type="text" name="pokazac_inne" placeholder="np. cennik dla firm, karty podarunkowe"></label>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="nr">07</span>Strona, która Ci się podoba<small>nieobowiązkowe: może być z innej branży, liczy się wygląd</small></legend>
+          <label class="wpis">Adres strony<input type="text" name="strona_wzor" inputmode="url" placeholder="np. przykladowastrona.pl"></label>
+        </fieldset>
+
+        <label class="zgoda"><input type="checkbox" name="zgoda" required><span>Wyrażam zgodę na przetwarzanie moich danych w celu przygotowania bezpłatnego podglądu strony i kontaktu w tej sprawie. Szczegóły w <a href="polityka-prywatnosci.html">polityce prywatności</a>. *</span></label>
+        <button class="btn" type="submit">Wyślij ankietę →</button>
+        <p class="form-msg" id="form-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="index.html" class="logo"><svg><use href="#chip"/></svg><span>all-in <span class="r">systems</span></span></a>
+    <span class="mono">© 2026 All-in Systems · Mariusz Wiszowaty · Białystok</span>
+    <a href="polityka-prywatnosci.html" class="mono">polityka prywatności</a>
+  </div>
+</footer>
+
+<script>
+  /* =====================================================
+     USTAWIENIA ANKIETY: uzupełnij tylko tutaj.
+     - formularz: ten sam adres usługi formularzy co w index.html
+                  (np. Formspree albo Web3Forms)
+     - email:     zapasowo; jeśli formularz jest pusty, otworzy się program pocztowy
+     ===================================================== */
+  const USTAWIENIA = {
+    formularz: '',
+    email: '',
+  };
+
+  /* elementy pojawiają się łagodnie przy przewijaniu */
+  (function () {
+    const els = document.querySelectorAll('.rv');
+    if (!('IntersectionObserver' in window)) { els.forEach(n => n.classList.add('in')); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: .12 });
+    els.forEach(n => io.observe(n));
+  })();
+
+  const form = document.getElementById('form');
+
+  /* --- branża wybrana z góry, gdy klient przyszedł z podstrony (adres ...?branza=warsztat) --- */
+  const branza = document.getElementById('branza');
+  const z = new URLSearchParams(location.search).get('branza');
+  if (z && branza.querySelector('option[value="' + CSS.escape(z) + '"]')) branza.value = z;
+  const pokazInna = () => document.getElementById('branza-inna').classList.toggle('ukryte', branza.value !== 'inna');
+  branza.addEventListener('change', pokazInna); pokazInna();
+
+  /* --- pole na adres strony tylko przy „tak” --- */
+  const adres = document.getElementById('adres-strony');
+  form.querySelectorAll('input[name="ma_strone"]').forEach(r => r.addEventListener('change', () =>
+    adres.classList.toggle('ukryte', form.ma_strone.value !== 'tak')));
+
+  /* --- ten sam kolor nie może być jednocześnie „lubię” i „nie chcę” --- */
+  const grupy = [document.getElementById('lubie'), document.getElementById('nie-chce')];
+  const odswiez = () => grupy.forEach((g, i) => g.querySelectorAll('input').forEach(inp => {
+    const drugi = grupy[1 - i].querySelector('input[value="' + inp.value + '"]');
+    inp.disabled = drugi.checked;
+  }));
+  grupy.forEach(g => g.addEventListener('change', odswiez));
+
+  /* --- wysyłka --- */
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = document.getElementById('form-msg');
+    msg.className = 'form-msg';
+    if (!form.checkValidity()) { msg.textContent = '> Uzupełnij pola oznaczone * i zaznacz zgodę.'; msg.classList.add('err'); return; }
+    const data = new FormData(form);
+    if (USTAWIENIA.formularz) {
+      msg.textContent = '> Wysyłam…';
+      try {
+        const res = await fetch(USTAWIENIA.formularz, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(res.status);
+        form.reset(); odswiez(); adres.classList.add('ukryte'); pokazInna();
+        msg.textContent = '> Dzięki! Ankieta dotarła. Odezwę się, gdy podgląd będzie gotowy.'; msg.classList.add('ok');
+      } catch { msg.textContent = '> Nie udało się wysłać. Spróbuj ponownie za chwilę.'; msg.classList.add('err'); }
+    } else if (USTAWIENIA.email) {
+      const zbierz = k => data.getAll(k).join(', ') || '-';
+      const body = ['Imię: ' + zbierz('imie'), 'Kontakt: ' + zbierz('kontakt'), 'Firma: ' + zbierz('firma'),
+        'Branża: ' + (branza.value === 'inna' ? zbierz('branza_inna') : branza.options[branza.selectedIndex].text),
+        'Ma stronę: ' + zbierz('ma_strone') + ' ' + (data.get('adres_strony') || ''),
+        'Lubi kolory: ' + zbierz('kolory_lubie') + (data.get('kolory_z_logo') ? ' + kolory z logo' : ''),
+        'Nie chce kolorów: ' + zbierz('kolory_nie'),
+        'Chce pokazać: ' + zbierz('pokazac') + (data.get('pokazac_inne') ? ', ' + data.get('pokazac_inne') : ''),
+        'Strona, która się podoba: ' + zbierz('strona_wzor')].join('\n');
+      location.href = 'mailto:' + USTAWIENIA.email + '?subject=' + encodeURIComponent('Ankieta: bezpłatny podgląd strony') + '&body=' + encodeURIComponent(body);
+    } else {
+      msg.textContent = '> Ankieta nie jest jeszcze podłączona (do uzupełnienia w ustawieniach).'; msg.classList.add('err');
+    }
+  });
+</script>
+</body>
+</html>
