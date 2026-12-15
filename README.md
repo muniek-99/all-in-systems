@@ -8,6 +8,9 @@ Bez serwera: otwierasz `index.html` w przeglądarce i działa.
 
 - `index.html`: strona główna
 - `polityka-prywatnosci.html`: polityka prywatności
+- `strona-dla-*.html`: 9 podstron branżowych (salony beauty, gabinety, warsztaty, gastronomia, budowlanka, sklepy lokalne, trenerzy, akademie sportowe, biura usługowe). Na każdej kafelki z rodzajami działalności przewijają do szczegółów niżej na tej samej stronie
+- `branze.css`: wspólny styl podstron branżowych (strona główna ma własne style)
+- `sitemap.xml`, `robots.txt`: mapa strony dla Google
 
 ## Do uzupełnienia
 

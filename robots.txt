@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://muniek-99.github.io/all-in-systems/sitemap.xml

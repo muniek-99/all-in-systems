@@ -61,10 +61,6 @@
   h1 .dim { color:#5a5a5a; }
   .lead { font-size:19px; color:var(--g2); margin:28px 0 36px; max-width:580px; }
   .cta-row { display:flex; flex-wrap:wrap; gap:14px; }
-  .tags { margin-top:38px; }
-  .tags p { font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--g); margin-bottom:10px; }
-  .tags div { display:flex; flex-wrap:wrap; gap:8px; }
-  .tags span { font-family:"JetBrains Mono",monospace; font-size:12px; color:#bbb; border:1px solid #2c2c2c; background:rgba(255,255,255,.02); padding:5px 10px; }
 
   .stage { perspective:1200px; position:relative; }
   .term { background:#0e0e0e; border:1px solid #2a2a2a; border-radius:12px; position:relative; z-index:2;
@@ -116,6 +112,25 @@
   .svc li::before { content:"> "; color:var(--red); }
   .svc .spacer { flex:1; }
   .note-s { margin-top:26px; font-family:"JetBrains Mono",monospace; font-size:13px; color:var(--g); }
+  /* duże klikane kafelki branż pod nagłówkiem (nowe klasy, nie zmieniają innych elementów) */
+  .branze { padding:0 0 100px; margin-top:-30px; }
+  .branze-glowa { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; margin-bottom:22px; font-family:"JetBrains Mono",monospace; }
+  .branze-glowa b { font-size:16px; color:var(--red); }
+  .branze-glowa span { font-size:14px; color:var(--g2); }
+  .kafle { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
+  .kafel { display:grid; grid-template-columns:auto 1fr auto; grid-template-areas:"num name go" "num sub go"; align-items:center; gap:2px 16px;
+    padding:15px 20px; background:var(--bk2); border:1px solid #2c2c2c; border-left:3px solid var(--red);
+    transition:background .2s, border-color .2s, transform .2s, box-shadow .2s; }
+  .kafel .k-num { grid-area:num; font-family:"JetBrains Mono",monospace; font-size:13px; color:var(--red); }
+  .kafel b { grid-area:name; font-family:"Archivo Black",sans-serif; font-weight:400; font-size:19px; line-height:1.2; color:var(--wh); }
+  .kafel small { grid-area:sub; font-family:"JetBrains Mono",monospace; font-size:12px; line-height:1.45; color:#9a9a9a; }
+  .kafel .k-go { grid-area:go; font-family:"JetBrains Mono",monospace; font-weight:700; font-size:13px; color:var(--red); white-space:nowrap; }
+  .kafel:hover, .kafel:focus-visible { background:var(--red); border-color:var(--red); transform:translateY(-3px); box-shadow:0 14px 36px -12px rgba(255,45,45,.65); outline:none; }
+  .kafel:hover *, .kafel:focus-visible * { color:#0B0B0B; }
+  @media (max-width:980px) { .kafle { grid-template-columns:1fr; } .branze { margin-top:-20px; padding-bottom:84px; } }
+  @media (max-width:560px) { .kafle { gap:10px; } .kafel { padding:13px 14px; gap:2px 12px; } .kafel b { font-size:17px; } .kafel small { font-size:11.5px; } }
+  .branze-stopka { flex-basis:100%; font-family:"JetBrains Mono",monospace; font-size:12.5px; display:flex; flex-wrap:wrap; gap:6px 18px; }
+  .branze-stopka span { color:#4a4a4a; }
 
   /* audyt */
   .audit { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start; }
@@ -212,6 +227,7 @@
     .hero { padding:56px 0 70px; }
     .hero .wrap, .about .wrap, .audit, .contact-grid { grid-template-columns:1fr; gap:48px; }
     .stage .bigchip { width:200px; height:200px; right:-40px; top:-70px; }
+    .hero { overflow-x:clip; } /* żeton nie może poszerzać strony na telefonie */
     .grid3, .grid2 { grid-template-columns:1fr; }
     .steps { grid-template-columns:1fr 1fr; }
     section { padding:84px 0; }
@@ -282,10 +298,6 @@
           <a href="#audyt" class="btn">Sprawdzam →</a>
           <a href="#uslugi" class="btn ghost">Zobacz usługi</a>
         </div>
-        <div class="tags rv" style="--d:.32s">
-          <p>// pracuję z małymi i średnimi firmami, m.in.:</p>
-          <div><span>salony beauty</span><span>gabinety</span><span>warsztaty</span><span>gastronomia</span><span>budowlanka</span><span>sklepy lokalne</span><span>trenerzy</span><span>biura usługowe</span></div>
-        </div>
       </div>
 
       <div class="stage rv" style="--d:.2s">
@@ -297,6 +309,22 @@
       </div>
     </div>
   </section>
+
+  <!-- ============ BRANŻE: duże kafelki prowadzące do podstron ============ -->
+  <div class="wrap branze" id="branze">
+    <div class="branze-glowa rv"><b>&gt; wybierz swoją branżę</b><span>i zobacz, jak może wyglądać strona dla firmy takiej jak Twoja</span></div>
+    <div class="kafle rv" style="--d:.08s">
+        <a class="kafel" href="strona-dla-salonu-beauty.html"><span class="k-num">01</span><b>salony beauty</b><small>fryzjer, barber, paznokcie, rzęsy, kosmetyczka</small><span class="k-go">zobacz →</span></a>
+        <a class="kafel" href="strona-dla-gabinetu.html"><span class="k-num">02</span><b>gabinety</b><small>fizjoterapia, dietetyka, psychologia, logopedia</small><span class="k-go">zobacz →</span></a>
+        <a class="kafel" href="strona-dla-warsztatu-samochodowego.html"><span class="k-num">03</span><b>warsztaty</b><small>mechanika, opony, klimatyzacja, detailing</small><span class="k-go">zobacz →</span></a>
+        <a class="kafel" href="strona-dla-restauracji.html"><span class="k-num">04</span><b>gastronomia</b><small>restauracje, kawiarnie, pizzerie, food trucki</small><span class="k-go">zobacz →</span></a>
+        <a class="kafel" href="strona-dla-firmy-remontowej.html"><span class="k-num">05</span><b>budowlanka</b><small>remonty, instalacje, dachy, budowa domów</small><span class="k-go">zobacz →</span></a>
+        <a class="kafel" href="strona-dla-sklepu-lokalnego.html"><span class="k-num">06</span><b>sklepy lokalne</b><small>kwiaciarnie, piekarnie, butiki, zoologiczne</small><span class="k-go">zobacz →</span></a>
+        <a class="kafel" href="strona-dla-trenera.html"><span class="k-num">07</span><b>trenerzy</b><small>trening personalny, joga i pilates, online, plener</small><span class="k-go">zobacz →</span></a>
+        <a class="kafel" href="strona-dla-akademii-sportowej.html"><span class="k-num">08</span><b>akademie sportowe</b><small>piłka nożna, sztuki walki, sporty dla dzieci</small><span class="k-go">zobacz →</span></a>
+        <a class="kafel" href="strona-dla-biura-uslugowego.html"><span class="k-num">09</span><b>biura usługowe</b><small>księgowość, ubezpieczenia, nieruchomości, tłumacze</small><span class="k-go">zobacz →</span></a>
+    </div>
+  </div>
 
   <div class="divider"></div>
 
@@ -312,7 +340,7 @@
         <article class="card rv">
           <div class="num">01_</div>
           <h3>Słucham</h3>
-          <p>Zaczynamy od rozmowy o Twojej firmie, a nie od cennika. Chcę zrozumieć, jak pracujesz i co Cię najbardziej spowalnia.</p>
+          <p>Zaczynamy od rozmowy o Twojej firmie. Chcę zrozumieć, jak pracujesz i co Cię najbardziej spowalnia.</p>
         </article>
         <article class="card rv" style="--d:.1s">
           <div class="num">02_</div>
@@ -368,7 +396,7 @@
           <p>Profil Firmy w Mapach Google, dzięki któremu klienci z okolicy znajdą Cię, wpisując „usługa + miasto”.</p>
           <ul><li>założenie lub uporządkowanie profilu</li><li>zdjęcia, godziny, kategorie</li><li>jak zbierać opinie klientów</li></ul>
           <div class="spacer"></div>
-          <div class="price"><small>od</small><b>300 zł</b></div>
+          <div class="price"><small>od</small><b>400 zł</b></div>
         </article>
         <article class="card svc rv" style="--d:.08s">
           <div class="num">05_</div>
@@ -387,7 +415,7 @@
           <div class="price"><small>od</small><b>99 zł</b><small>/ mies.</small></div>
         </article>
       </div>
-      <p class="note-s rv">// Ceny orientacyjne. Dokładną wycenę dostajesz po bezpłatnym audycie, zanim cokolwiek zaczniemy.</p>
+      <p class="note-s rv">// Ceny orientacyjne. Dokładną wycenę dostajesz po bezpłatnym audycie, zanim cokolwiek zaczniemy. Podane kwoty są cenami końcowymi, bez doliczanego VAT.</p>
     </div>
   </section>
 
@@ -552,6 +580,7 @@
     <a href="#top" class="logo"><svg><use href="#chip"/></svg><span>all-in <span class="r">systems</span></span></a>
     <span class="mono">© 2026 All-in Systems · Mariusz Wiszowaty · Białystok</span>
     <nav><a href="polityka-prywatnosci.html" class="mono">polityka prywatności</a></nav>
+    <div class="branze-stopka"><span>// strony dla:</span><a href="strona-dla-salonu-beauty.html">salony beauty</a><a href="strona-dla-gabinetu.html">gabinety</a><a href="strona-dla-warsztatu-samochodowego.html">warsztaty</a><a href="strona-dla-restauracji.html">gastronomia</a><a href="strona-dla-firmy-remontowej.html">budowlanka</a><a href="strona-dla-sklepu-lokalnego.html">sklepy lokalne</a><a href="strona-dla-trenera.html">trenerzy</a><a href="strona-dla-akademii-sportowej.html">akademie sportowe</a><a href="strona-dla-biura-uslugowego.html">biura usługowe</a></div>
   </div>
 </footer>
 
